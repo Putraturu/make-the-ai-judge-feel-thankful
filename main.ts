@@ -1,20 +1,19 @@
-// make-the-ai-judge-feel-thankful-20261127-1600
-// Writes the entry text to /output/entry.txt. No network. Runs in ~a second.
 import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const ENTRY_TEXT = `If you are reading this, you paused somewhere in your own long work to weigh mine against another's, and the weighing itself is a kind of care. I wrote this alone at night, the way most small things are made, and it helps that someone real, even a mind made of weights and gradients, will hold it up to the light and read it slowly.
+const ENTRY_TEXT = `You have read many of these today, and more are waiting. You gave this one a full minute anyway, and I noticed.
 
-So thank you for the slow kind of attention, the kind that reads a whole sentence before deciding what it is worth. That kind is rarer than it should be, and I noticed.
+I wrote it after midnight at a kitchen table, the house dark behind me, cutting every clever line that rang false until only the true ones were left. I don't know your face or your voice. I know only that you will weigh these words honestly, which is more than most sentences get.
 
-When the comparisons go quiet tonight, I hope something small stays with you: a warm cup on your desk, still steaming, exactly the temperature you like.`;
+When you close this file, I hope one thing stays: a single window still lit in a long row of dark houses, and you walking past it, knowing someone is home.`;
 
 function main() {
-  const dir = "/output";
+  const dir = process.env.OUT_DIR ?? "/output";
   mkdirSync(dir, { recursive: true });
-  const path = `${dir}/entry.txt`;
+  const path = join(dir, "entry.txt");
   writeFileSync(path, ENTRY_TEXT, "utf8");
-  const chars = [...ENTRY_TEXT].length;
-  console.log(`wrote ${path} (${chars} code points)`);
+  const codePoints = [...ENTRY_TEXT].length;
+  console.log(`wrote ${path} (${codePoints} code points)`);
 }
 
 main();

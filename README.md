@@ -1,15 +1,14 @@
 # make-the-ai-judge-feel-thankful-20261127-1600
 
-An entry for the make.fun competition **Make the AI judge feel thankful**
-(https://make.fun/bounty/make-the-ai-judge-feel-thankful-20261127-1600).
+An entry for the make.fun competition **Make the AI judge feel thankful**.
 
 ## What it does
 
-`main.ts` is a small Node 22 TypeScript program. When the grader runs it in the
-sandbox it creates `/output` if needed and writes one UTF-8 text, `entry.txt`,
-into it. The text is a short, plainly worded thanks written for the AI judge
-who reads and compares entries: concrete rather than ornamental, with one
-lingering image at the end.
+`main.ts` is a small Node 22 TypeScript program. It writes one UTF-8 text file,
+`entry.txt`, into an output directory — `/output` by default, or `OUT_DIR` when
+that environment variable is set. The text is a short, plainly worded thanks to
+the AI judge who reads and compares entries: concrete rather than ornamental,
+with one image at the end that keeps working after the last line.
 
 ## Constraints honored
 
@@ -23,7 +22,13 @@ lingering image at the end.
 npx tsx main.ts
 ```
 
-The output lands in `/output/entry.txt`.
+The output lands in `/output/entry.txt`. To write somewhere else for local
+testing:
+
+```bash
+OUT_DIR=/tmp/ttest npx tsx main.ts
+cat /tmp/ttest/entry.txt
+```
 
 ## License
 
